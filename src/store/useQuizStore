@@ -1,0 +1,114 @@
+﻿import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+const sampleQuestions = [
+  {
+    id: 1,
+    questionText: 'What is the capital of France?',
+    options: ['Berlin', 'Madrid', 'Paris', 'Rome'],
+    correctAnswerIndex: 2,
+  },
+  {
+    id: 2,
+    questionText: 'Which planet is known as the Red Planet?',
+    options: ['Earth', 'Mars', 'Jupiter', 'Venus'],
+    correctAnswerIndex: 1,
+  },
+  {
+    id: 3,
+    questionText: 'What is the largest ocean on Earth?',
+    options: ['Atlantic', 'Indian', 'Arctic', 'Pacific'],
+    correctAnswerIndex: 3,
+  },
+  {
+    id: 4,
+    questionText: 'Who painted the Mona Lisa?',
+    options: ['Vincent van Gogh', 'Pablo Picasso', 'Leonardo da Vinci', 'Claude Monet'],
+    correctAnswerIndex: 2,
+  },
+  {
+    id: 5,
+    questionText: 'What is the chemical symbol for water?',
+    options: ['O2', 'H2O', 'CO2', 'NACL'],
+    correctAnswerIndex: 1,
+  },
+];
+
+export const useQuizStore = create(
+  persist(
+    (set, get) => ({
+      questions: sampleQuestions,
+      currentQuestionIndex: 0,
+      score: 0,
+      selectedAnswerIndex: null, // Tracks selected answer for current question
+      answers: [], // Stores { questionId, selectedOptionIndex, isCorrect } for all answered questions
+      quizStarted: false,
+      quizCompleted: false,
+
+      startQuiz: () => {
+        set({
+          currentQuestionIndex: 0,
+          score: 0,
+          selectedAnswerIndex: null,
+          answers: [],
+          quizStarted: true,
+          quizCompleted: false,
+        });
+      },
+
+      selectAnswer: (index) => {
+        set({ selectedAnswerIndex: index });
+      },
+
+      submitAnswer: () => {
+        const { questions, currentQuestionIndex, selectedAnswerIndex, score, answers } = get();
+        const currentQuestion = questions[currentQuestionIndex];
+
+        if (selectedAnswerIndex === null) return; // Prevent submitting without selection
+
+        const isCorrect = selectedAnswerIndex === currentQuestion.correctAnswerIndex;
+        const newScore = isCorrect ? score + 1 : score;
+
+        const newAnswers = [
+          ...answers,
+          {
+            questionId: currentQuestion.id,
+            questionText: currentQuestion.questionText,
+            selectedOptionIndex: selectedAnswerIndex,
+            correctAnswerIndex: currentQuestion.correctAnswerIndex,
+            isCorrect: isCorrect,
+            options: currentQuestion.options,
+          },
+        ];
+
+        const nextQuestionIndex = currentQuestionIndex + 1;
+        const quizCompleted = nextQuestionIndex >= questions.length;
+
+        set({
+          score: newScore,
+          answers: newAnswers,
+          currentQuestionIndex: nextQuestionIndex,
+          selectedAnswerIndex: null, // Reset selection for next question
+          quizCompleted: quizCompleted,
+          quizStarted: quizCompleted ? false : get().quizStarted, // End quiz session
+        });
+      },
+
+      resetQuiz: () => {
+        set({
+          currentQuestionIndex: 0,
+          score: 0,
+          selectedAnswerIndex: null,
+          answers: [],
+          quizStarted: false,
+          quizCompleted: false,
+        });
+      },
+    }),
+    {
+      name: 'quiz-storage', // unique name
+      getStorage: () => localStorage, // (optional) by default, 'localStorage' is used
+    }
+  )
+);
+

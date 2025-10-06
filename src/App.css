@@ -1,0 +1,311 @@
+﻿:root {
+  --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  --secondary-gradient: linear-gradient(135deg, #a770ef 0%, #cf8bf3 50%, #fbc2eb 100%);
+  --text-color-light: #f0f8ff;
+  --text-color-dark: #333;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.3);
+  --shadow-deep: 0 20px 50px rgba(0, 0, 0, 0.4);
+  --border-radius-lg: 1.5rem;
+  --border-radius-md: 0.75rem;
+  --button-hover-scale: 1.05;
+  --transition-speed: 0.3s ease;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px; /* Base for rem units */
+}
+
+body {
+  font-family: 'Poppins', sans-serif; /* A modern, clean font */
+  background: var(--primary-gradient);
+  color: var(--text-color-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global container for the quiz app */
+.quiz-app-container {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-deep);
+  padding: 2rem;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeInScale 0.8s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: var(--text-color-dark);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+  color: #4a4a4a;
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: #555;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+  box-shadow: var(--shadow-light);
+  color: var(--text-color-light);
+  background: var(--primary-gradient);
+  text-decoration: none;
+}
+
+.button:hover {
+  transform: translateY(-3px) scale(var(--button-hover-scale));
+  box-shadow: var(--shadow-medium);
+  opacity: 0.9;
+}
+
+.button:active {
+  transform: translateY(0) scale(1);
+  box-shadow: var(--shadow-light);
+}
+
+.button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Specific button styles */
+.start-button {
+  background: var(--secondary-gradient);
+  padding: 1rem 2.5rem;
+  font-size: 1.3rem;
+  margin-top: 1.5rem;
+}
+
+.restart-button {
+  margin-top: 1.5rem;
+  background: var(--secondary-gradient);
+}
+
+/* Option buttons */
+.option-button {
+  background: #f0f0f0;
+  color: var(--text-color-dark);
+  border: 1px solid #ddd;
+  box-shadow: none;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  border-radius: var(--border-radius-md);
+}
+
+.option-button:hover:not(:disabled) {
+  background: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.option-button.selected {
+  background: var(--primary-gradient);
+  color: var(--text-color-light);
+  border-color: #6a11cb;
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.option-button.correct {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  border-color: #4CAF50;
+}
+
+.option-button.incorrect {
+  background-color: #f44336; /* Red */
+  color: white;
+  border-color: #f44336;
+}
+
+/* General Layouts */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  width: 100%;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  height: 10px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%; /* Will be controlled by JS */
+  background: var(--primary-gradient);
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .quiz-app-container {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.7rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+  }
+  .button {
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+  }
+  .start-button {
+    padding: 0.9rem 2rem;
+    font-size: 1.1rem;
+  }
+  .option-button {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quiz-app-container {
+    padding: 1rem;
+    width: 95%;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+  }
+  .button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+  }
+  .start-button {
+    font-size: 1rem;
+    padding: 0.8rem 1.8rem;
+  }
+  .options-grid {
+    gap: 0.6rem;
+  }
+}
+
+/* Quiz Result Screen Specific */
+.quiz-result-screen p {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #666;
+}
+
+.quiz-result-screen strong {
+  color: var(--primary-gradient);
+  font-size: 1.5rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Question Card Specific */
+.question-text {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-color-dark);
+  font-weight: 600;
+}
+
+.next-button-container {
+  margin-top: 2rem;
+}
+
